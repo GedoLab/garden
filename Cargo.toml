@@ -1,0 +1,46 @@
+[workspace]
+resolver = '3'
+members = ["garden-core", "garden-daisy", "garden-rose"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+
+[workspace.dependencies]
+tokio = { version = "1.53", features = ["full", "time"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["local-time"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+axum = { version = "0.8", features = ["http2", "ws", "multipart"] }
+tower = "0.5"
+tower-http = { version = "0.7", features = [
+    "cors",
+    "trace",
+    "limit",
+    "request-id",
+    "timeout",
+    "compression-gzip",
+    "catch-panic",
+    "fs",
+] }
+time = { version = "0.3", features = ["formatting", "parsing", "serde"] }
+ferroid = { version = "2.0", features = [
+    "std",
+    "alloc",
+    "snowflake",
+    "ulid",
+    "thread-local",
+    "atomic",
+    "base32",
+] }
+uuid = { version = "1.28", features = [
+    "v4",
+    "v7",
+    "fast-rng",
+    "macro-diagnostics",
+] }
+config = "0.15"
+
+garden-core = { path = "garden-core" }
